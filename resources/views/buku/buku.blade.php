@@ -16,6 +16,26 @@
     </div>
 
     <div class="bg-white border border-line overflow-hidden">
+        <div class="p-4 border-b border-line bg-cream/40">
+            <form action="/buku" method="GET" class="flex flex-col sm:flex-row gap-2">
+                <input type="text" name="cari" value="{{ $cari }}"
+                       placeholder="Cari judul, penulis, atau penerbit..."
+                       class="flex-1 px-4 py-2 text-sm bg-white border border-line focus:outline-none focus:border-gold transition">
+                <button type="submit"
+                        class="px-6 py-2 bg-charcoal text-cream text-xs uppercase tracking-widest hover:bg-gold hover:text-charcoal transition">
+                    Cari
+                </button>
+                @if ($cari)
+                    <a href="/buku"
+                       class="px-6 py-2 text-xs uppercase tracking-widest border border-line text-muted hover:border-gold hover:text-gold transition text-center">
+                        Reset
+                    </a>
+                @endif
+            </form>
+            @if ($cari)
+                <p class="text-xs text-muted mt-2">Hasil pencarian untuk &ldquo;{{ $cari }}&rdquo; &mdash; {{ $buku->count() }} data ditemukan.</p>
+            @endif
+        </div>
         <table class="w-full text-sm">
             <thead>
                 <tr class="bg-charcoal text-cream">
@@ -61,7 +81,11 @@
                 @empty
                     <tr>
                         <td colspan="8" class="px-4 py-10 text-center text-muted">
-                            Belum ada data buku.
+                            @if ($cari)
+                                Tidak ada buku yang cocok dengan pencarian &ldquo;{{ $cari }}&rdquo;.
+                            @else
+                                Belum ada data buku.
+                            @endif
                         </td>
                     </tr>
                 @endforelse

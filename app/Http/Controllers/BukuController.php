@@ -7,10 +7,19 @@ use Illuminate\Http\Request;
 
 class BukuController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $buku = Buku::all();
-        return view('buku.buku', compact('buku'));
+        $cari = $request->input('cari');
+
+        $buku = Buku::when($cari, function ($query) use ($cari) {
+                $query->where('judul', 'like', '%' . $cari . '%')
+                      ->orWhere('penulis', 'like', '%' . $cari . '%')
+                      ->orWhere('penerbit', 'like', '%' . $cari . '%');
+            })
+            ->orderBy('judul')
+            ->get();
+
+        return view('buku.buku', compact('buku', 'cari'));
     }
 
     public function create()
